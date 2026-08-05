@@ -5,6 +5,8 @@ export type Service = {
 
 export type PortfolioItem = { id: number; title: string; category: string; image: string; alt: string };
 
+export const assetPath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 export const siteContent = {
   brand: {
     name: "RS Makeup Studio",
@@ -40,7 +42,7 @@ export const siteContent = {
     [1, "自然清透精緻妝容", "精緻妝髮"], [2, "韓系柔霧妝感", "精緻妝髮"], [3, "上鏡感專業妝髮", "專業妝髮"],
     [4, "原生感眉型調整", "彩妝教學"], [5, "宴會盤髮造型", "特殊造型"], [6, "約會光澤精緻妝容", "精緻妝髮"],
     [7, "柔和輪廓妝髮", "精緻妝髮"], [8, "鏡頭感立體妝容", "專業妝髮"], [9, "個人化眼妝練習", "彩妝教學"]
-  ].map(([id, title, category]) => ({ id: Number(id), title: String(title), category: String(category), image: `/images/portfolio-${id}.svg`, alt: `${title}作品示意圖，建議替換尺寸 1200×1500px` })) satisfies PortfolioItem[],
+  ].map(([id, title, category]) => ({ id: Number(id), title: String(title), category: String(category), image: assetPath(`/images/portfolio-${id}.svg`), alt: `${title}作品示意圖，建議替換尺寸 1200×1500px` })) satisfies PortfolioItem[],
   process: [
     ["加入 LINE 或 Instagram 私訊", "先告訴我們想預約的服務。"],
     ["提供預約資訊", "提供日期、時間、地點與服務需求。"],
@@ -60,7 +62,7 @@ export const siteContent = {
     ["是否可以只預約單妝或單髮", "可先提出需求，我們會依當日檔期、造型複雜度與服務地點個別報價。"]
   ],
   testimonials: [1, 2, 3, 4].map(index => ({
-    image: `/images/testimonial-${index}.svg`,
+    image: assetPath(`/images/testimonial-${index}.svg`),
     alt: `客人回饋截圖 ${index}，請替換為自行上傳的真實回饋圖片`
   }))
 };
